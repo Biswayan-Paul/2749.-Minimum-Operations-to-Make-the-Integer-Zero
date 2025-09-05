@@ -1,0 +1,10 @@
+class Solution:
+    def makeTheIntegerZero(self, num1: int, num2: int) -> int:
+        for k in range(1, 61):  # At most 60 operations are needed
+            val = num1 - k * num2
+            if val < 0:
+                continue
+            # val must be representable as sum of k powers of 2
+            if val.bit_count() <= k and k <= val:
+                return k
+        return -1
